@@ -14,9 +14,6 @@ A manual vendor assessment means reading a long questionnaire, comparing every a
 
 The company (Pacific Utilities Corporation, PUC) and the vendor (Halden Advisory) are fictional. The AI suggestions in demo mode are saved from a real run, and nothing you enter is stored on a server.
 
-<!-- ![Intake and inherent risk](docs/screenshots/01-intake.png) -->
-*Screenshot to add: intake and inherent risk (docs/screenshots/01-intake.png).*
-
 ## What this demonstrates
 - Three screens in the order a real assessment runs: intake and inherent risk (the tier sets how deep due diligence goes), due diligence review, findings and report.
 - AI suggestions for 26 questionnaire responses, each confirmed by the analyst.
@@ -38,13 +35,7 @@ The report has a second guardrail: before approval, a number check compares ever
 ## How it works
 **1. Intake and inherent risk.** One click loads the sample vendor. The analyst can edit any of the 16 Yes / No / Unknown answers and the code re-scores live, showing the inherent risk, tier, questionnaire depth, reassessment cadence and the rule that produced them. Every "Unknown" becomes an open follow-up.
 
-<!-- ![Due diligence review](docs/screenshots/02-review.png) -->
-*Screenshot to add: due diligence review with AI suggestions (docs/screenshots/02-review.png).*
-
 **2. Due diligence review.** The AI suggests a rating, rationale, conflict and evidence request for each response. Rows are badged AI-suggested, Human-edited or Confirmed. The analyst can resolve an intake follow-up from a questionnaire answer, with a note, which updates the answer and re-scores.
-
-<!-- ![Findings and report](docs/screenshots/03-findings.png) -->
-*Screenshot to add: findings, residual risk and recommendation (docs/screenshots/03-findings.png).*
 
 **3. Findings and report.** Each confirmed Gap, Needs evidence row, open follow-up and triggered FIPPA flag becomes a finding with owner, due date and status. Code computes residual risk (provisional while evidence is outstanding), the recommendation and the next review date.
 
@@ -53,8 +44,6 @@ The one-to-two page report leads with a code-written recommendation line, then c
 
 Approval needs a clean number check, a due date on every open finding and a named preparer. After approval, **Download PDF** uses the browser's print layout (Save as PDF) and **Download Excel** produces a workbook generated in the browser with five tabs: Summary, Inherent Risk, Due Diligence, Findings and an Audit trail.
 
-<!-- ![Executive report](docs/screenshots/04-report.png) -->
-*Screenshot to add: the approved executive report (docs/screenshots/04-report.png).*
 
 ## Architecture, governance and prototype scope
 
