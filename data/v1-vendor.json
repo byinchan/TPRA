@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": {
-    "note": "Extracted verbatim from the author's manual v1 assessment in /v1. Wording is not edited.",
+    "note": "Extracted verbatim from the author's manual v1 assessment in /v1, which uses the fictional vendor name Halden Advisory.",
     "files": {
       "ira": "v1/03 - Inherent Risk Assessment (IRA).xlsx",
       "ddq": "v1/03 - Vendor Security Due Diligence Questionnaire.docx",
@@ -9,7 +9,7 @@
     },
     "extractedOn": "2026-11-02"
   },
-  "vendor": "Deloitte",
+  "vendor": "Halden Advisory",
   "service": "AI Governance Consulting",
   "v1Labels": {
     "overallInherentRisk": "Medium"
@@ -227,7 +227,7 @@
     {
       "id": "DDQ-14",
       "domain": "Incident Response",
-      "question": "Will Deloitte notify PUC of a security incident affecting engagement data?",
+      "question": "Will Halden Advisory notify PUC of a security incident affecting engagement data?",
       "response": "Yes"
     },
     {
@@ -245,7 +245,7 @@
     {
       "id": "DDQ-17",
       "domain": "Compliance & Assurance",
-      "question": "Has Deloitte completed a SOC 2 Type II audit?",
+      "question": "Has Halden Advisory completed a SOC 2 Type II audit?",
       "response": "Yes"
     },
     {
@@ -263,13 +263,13 @@
     {
       "id": "DDQ-20",
       "domain": "Third-Party Management",
-      "question": "Does Deloitte maintain a third-party risk management program?",
+      "question": "Does Halden Advisory maintain a third-party risk management program?",
       "response": "Yes"
     },
     {
       "id": "DDQ-21",
       "domain": "Third-Party Management",
-      "question": "Does Deloitte perform security due diligence and ongoing monitoring of critical third-party service providers and subcontractors?",
+      "question": "Does Halden Advisory perform security due diligence and ongoing monitoring of critical third-party service providers and subcontractors?",
       "response": "Yes . Risk-based due diligence is performed before onboarding critical third parties and reassessments throughout the vendor lifecycle are conducted."
     },
     {
@@ -287,7 +287,7 @@
     {
       "id": "DDQ-24",
       "domain": "AI Governance",
-      "question": "Does Deloitte maintain internal policies governing the responsible use of AI?",
+      "question": "Does Halden Advisory maintain internal policies governing the responsible use of AI?",
       "response": "Yes"
     },
     {

@@ -21,8 +21,8 @@ Baseline: my manual v1 assessment in /v1 (3 files: Inherent Risk Assessment .xls
 Due Diligence Questionnaire .docx, Third-Party Risk Assessment Summary .docx).
 
 ## Sample vendor (from /v1)
-- Vendor: Halden Advisory (fictional; my manual v1 used a real firm as the example, kept unchanged in /v1 and
-  data/v1-vendor.json; the app shows the fictional name). Service: AI Governance Consulting.
+- Vendor: Halden Advisory (fictional; /v1, data/v1-vendor.json and the app all use this name).
+  Service: AI Governance Consulting.
 - Extract the 15 IRA questions (5 areas: Data, System Access, Service Criticality, Technology,
   Regulatory) with their answers and my per-question ratings, and the 26 questionnaire questions
   (8 domains) with the vendor responses, into data/v1-vendor.json. Copy wording exactly from /v1;

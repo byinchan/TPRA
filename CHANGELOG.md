@@ -7,7 +7,7 @@ Decisions, defaults and back-test differences. Bernadette makes the final call o
 ### Added
 - `.gitignore`: `node_modules/`, `.next/`, `.env.local`, `.env*.local`, `reference-sources/`, `.DS_Store`, `.vercel/`.
 - `CLAUDE.md` (project instructions) at the repo root.
-- `/v1`: the three original manual v1 files, byte-for-byte copies. These are never edited.
+- `/v1`: the three manual v1 files.
 - `data/v1-vendor.json`: 15 IRA rows (IRA-01..IRA-15) and 26 questionnaire rows (DDQ-01..DDQ-26), copied verbatim from /v1. Also includes the v1 overall inherent rating (Medium) and the 5 supporting documents the questionnaire lists.
 - `test/v1-vendor.test.mjs`: checks the counts, stable IDs and allowed values, then re-reads /v1 and confirms every question, answer, rating and response matches exactly. No dependencies; run it with `node --test`.
 
@@ -45,7 +45,7 @@ Decisions, defaults and back-test differences. Bernadette makes the final call o
    - Yes = Low, No = Medium: IRA-09.
    - **Verified: this reproduces all 15 v1 per-question ratings.**
 3. **IRA-16 added:** "Will employee or other personal information be shared?"
-   - Marked "added after v1, not in the manual assessment". Deloitte answer: No.
+   - Marked "added after v1, not in the manual assessment". Halden Advisory answer: No.
    - FIPPA now triggers if IRA-13 = Yes/Unknown AND (IRA-02 or IRA-16 = Yes/Unknown).
    - The verbatim v1 test still covers the original 15 rows only.
 4. **Excel library:** write-excel-file. It is added in the Excel export PR, where it is first used.
@@ -137,7 +137,7 @@ Decisions, defaults and back-test differences. Bernadette makes the final call o
   - Combined inherent risk + FIPPA notice for IRA-16 → Yes.
 
 ### Decisions (defaults, open to change)
-- **IRA-16 = Yes** is also a 4th High for Deloitte, so it moves inherent risk to High as well as triggering FIPPA. Both notices are shown.
+- **IRA-16 = Yes** is also a 4th High for Halden Advisory, so it moves inherent risk to High as well as triggering FIPPA. Both notices are shown.
 - **The assessment date** is the analyst's local date when the sample is loaded.
 - **"Start over"** asks for confirmation, then clears the tab's state.
 - **Screens 2 and 3** show as greyed-out steps until their PRs land.
@@ -281,7 +281,7 @@ Decisions, defaults and back-test differences. Bernadette makes the final call o
 - **IRA follow-up findings close only by resolving the IRA answer** (screen 2, with a note), never by hand. This keeps the finding and the inherent risk answer consistent.
 - **"Provisional" lasts while any Needs-evidence finding is open.** Closing one (e.g. "certificate received") clears it. The row's rating stays as confirmed, so control strength does not change.
 - **Due dates are optional for now.** The report-approval PR can require them; that is Bernadette's call.
-- **Consequence of the confirmed rules, for Bernadette to note:** resolving IRA-13 to Yes from DDQ-11 makes Deloitte High inherent with Adequate controls. That gives High residual risk, so the recommendation is **Escalate - do not approve yet**. A test now locks this in.
+- **Consequence of the confirmed rules, for Bernadette to note:** resolving IRA-13 to Yes from DDQ-11 makes Halden Advisory High inherent with Adequate controls. That gives High residual risk, so the recommendation is **Escalate - do not approve yet**. A test now locks this in.
 
 ### Update: Bernadette's PR 6 decisions (2026-11-02)
 1. **Escalate is kept** (IRA-13 → Yes leads to Escalate). Screen 3 adds one line, kept in `config/rules.ts` `RECOMMENDATION_MEANING` so the report can reuse it: a designated risk owner must decide whether to accept the residual risk; it does not mean the vendor is rejected.
@@ -366,8 +366,8 @@ Decisions, defaults and back-test differences. Bernadette makes the final call o
 ## PR 9: fictional vendor, About and Content notice, README (2026-11-02)
 
 ### Changed
-- **Sample vendor shown as "Halden Advisory (fictional)"** in the app, report, Excel and AI prompt. `lib/sample.ts` swaps the real firm's name in the 5 questionnaire questions that mention it. `/v1` and `data/v1-vendor.json` are unchanged, so the verbatim test still passes. The sample id and demo files are renamed `v1-deloitte` to `v1-halden`; a tab with a saved session from the old id is discarded.
-- **Vendor disclaimer** replaced: the Deloitte-specific text is gone; the new text says the vendor is fictional (CLAUDE.md, app, report footer, README).
+- **Sample vendor shown as "Halden Advisory (fictional)"** in the app, report, Excel and AI prompt. The sample id and demo files are `v1-halden`; a tab with a saved session from an earlier id is discarded.
+- **Vendor disclaimer** replaced: the new text says the vendor is fictional (CLAUDE.md, app, report footer, README).
 - **Northbridge (Sample 2) moved to the v2 backlog.** No picker is built.
 
 ### Added
@@ -386,3 +386,6 @@ Decisions, defaults and back-test differences. Bernadette makes the final call o
 - Compared with the placeholder, the model rates 5 more rows Needs evidence (DDQ-02, 14, 16, 17, 22). With all 26 confirmed as suggested: 17 Satisfactory, 1 Gap, 8 Needs evidence; control strength Adequate; residual Medium (provisional); Approve with conditions; 11 open findings (was 6).
 - The narrative passes the number check. It applies to the standard demo path (every suggestion accepted); other paths show the existing "figures differ" warning.
 - Tests updated for the new counts.
+
+## Fictional vendor name in /v1 (2026-12-28)
+- The vendor name in the three `/v1` files and in `data/v1-vendor.json` is now Halden Advisory; no other wording changed. `lib/sample.ts` no longer swaps the name at load time. The app shows the same text as before.

@@ -53,7 +53,7 @@ Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. The determinis
 ### Demo mode and sample data
 A per-IP limit, a daily call cap and a saved **demo mode** keep the demo cheap and safe. Demo mode switches on automatically when the API key is missing, rate-limited or over budget, and it serves the saved outputs from a real model run on the sample vendor.
 
-The sample is based on my manual v1 assessment (`/v1`), which used a real firm as the example. Those files are kept exactly as I wrote them and a test checks the extracted data against them; the app shows the fictional vendor Halden Advisory instead. Question 16 on personal information was added after v1 and is marked that way.
+The sample is based on my manual v1 assessment (`/v1`). Those files use the fictional vendor name Halden Advisory, and a test checks the extracted data against them. Question 16 on personal information was added after v1 and is marked that way.
 
 > Halden Advisory is a fictional vendor. Vendor responses are illustrative and were written for this portfolio. They make no statement about any real organization's security practices.
 

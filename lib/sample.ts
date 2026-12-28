@@ -39,12 +39,11 @@ export const SAMPLES: Record<string, SampleVendor> = {
   "v1-halden": {
     id: "v1-halden",
     label: "Halden Advisory (fictional): AI governance consulting",
-    // The manual v1 named a real firm. The app shows a fictional name; /v1 and data/v1-vendor.json stay as written.
     vendor: FICTIONAL_VENDOR,
     service: v1.service,
     disclaimer: VENDOR_DISCLAIMER,
     iraAnswers: v1.ira.map(({ id, answer }) => ({ id, answer: answer as Answer })),
-    ddq: v1.ddq.map((r) => ({ ...r, question: r.question.replaceAll(v1.vendor, "Halden Advisory") })),
+    ddq: v1.ddq,
   },
 };
 
